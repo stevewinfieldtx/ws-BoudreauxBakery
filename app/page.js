@@ -191,7 +191,7 @@ export default function Home() {
       {/* ── PHOTO STRIP ── */}
       <div className="grid grid-cols-3 h-[420px] gap-0.5 bg-[#030303]">
         {[
-          { src: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc7c?auto=format&fit=crop&q=85&w=900', label: 'Viennoiseries' },
+          { src: 'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&q=85&w=900', label: 'Viennoiseries' },
           { src: 'https://images.unsplash.com/photo-1486887396153-fa416526c108?auto=format&fit=crop&q=85&w=700', label: 'Pâtisseries' },
           { src: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&q=85&w=700', label: 'Artisan Breads' },
         ].map(({ src, label }, i) => (
@@ -673,6 +673,31 @@ export default function Home() {
                   <Icon size={14} /> {label}
                 </a>
               ))}
+            </div>
+            <div className="flex flex-col sm:flex-row justify-center gap-4 mb-4">
+              {/* Grab deep link — pre-fills Le Bordeaux as destination */}
+              <motion.a
+                href="https://grab.com/vn/transport/?latlng=16.0295,108.2495&label=Le%20Bordeaux%20Bakery%2C%2018%20My%20Da%20Dong%2012%2C%20Da%20Nang"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-3 bg-[#00B14F] text-white px-10 py-5 text-[12px] uppercase tracking-[0.2em] font-bold hover:bg-[#009943] transition-colors"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <svg width="16" height="16" viewBox="0 0 36 36" fill="currentColor"><path d="M18 3C9.716 3 3 9.716 3 18s6.716 15 15 15 15-6.716 15-15S26.284 3 18 3zm0 4a11 11 0 110 22A11 11 0 0118 7zm-3 6v10l8-5-8-5z"/></svg>
+                Grab a Ride Here
+              </motion.a>
+              {/* Google Maps fallback — works for everyone */}
+              <motion.a
+                href="https://maps.google.com/?q=16.0295,108.2495&label=Le+Bordeaux+Bakery"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-3 border border-[#C9A962]/50 text-[#C9A962] px-10 py-5 text-[12px] uppercase tracking-[0.2em] font-semibold hover:bg-[#C9A962]/10 transition-colors"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <MapPin size={15} /> Google Maps
+              </motion.a>
             </div>
             <motion.a href="tel:+84902135210" className="inline-flex items-center gap-3 bg-[#C9A962] text-[#030303] px-12 py-5 text-[12px] uppercase tracking-[0.2em] font-bold hover:bg-[#F5F5F3] transition-colors" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Phone size={15} /> +84 902 135 210
