@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://lebordeauxbakery.com/sitemap.xml
+
+# Block Next.js internals
+Disallow: /_next/
+Disallow: /api/
