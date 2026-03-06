@@ -3,8 +3,11 @@
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { ArrowRight, MapPin, Clock, Award, Menu, X, ChevronRight, Instagram, Facebook, Phone, Wheat, Timer, Star } from 'lucide-react'
+import { useLang } from './context/LanguageContext'
+import LanguageSwitcher from './components/LanguageSwitcher'
 
 export default function Home() {
+  const { t } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('pastries')
@@ -100,19 +103,29 @@ export default function Home() {
             <span className="text-[9px] tracking-[0.45em] uppercase text-[#C9A962]/70 mt-1">Parisian Heritage · Vietnamese Heart</span>
           </motion.div>
           <div className="hidden lg:flex items-center gap-10 text-[11px] uppercase tracking-[0.25em] text-stone-400">
-            {[['Our Story', 'story'], ['The Craft', 'craft'], ['Menu', 'menu'], ['Wholesale', 'wholesale'], ['Find Us', 'visit']].map(([label, id]) => (
+            {[
+              [t.nav.story, 'story'],
+              [t.nav.craft, 'craft'],
+              [t.nav.menu, 'menu'],
+              [t.nav.wholesale, 'wholesale'],
+              [t.nav.visit, 'visit']
+            ].map(([label, id]) => (
               <motion.button key={id} onClick={() => scrollTo(id)} className="hover:text-[#C9A962] transition-colors relative group" whileHover={{ y: -2 }}>
                 {label}
                 <span className="absolute -bottom-1.5 left-0 w-0 h-px bg-[#C9A962] transition-all duration-300 group-hover:w-full" />
               </motion.button>
             ))}
             <motion.button onClick={() => scrollTo('wholesale')} className="px-7 py-3 bg-[#C9A962] text-[#030303] font-semibold tracking-widest hover:bg-[#F5F5F3] transition-colors text-[10px]" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-              Order Now
+              {t.nav.order}
             </motion.button>
+            <LanguageSwitcher />
           </div>
-          <button className="lg:hidden text-[#C9A962]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
+          <div className="flex lg:hidden items-center gap-4">
+            <LanguageSwitcher />
+            <button className="text-[#C9A962]" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            </button>
+          </div>
         </div>
       </motion.nav>
 
@@ -714,11 +727,20 @@ export default function Home() {
             <span className="font-serif text-lg font-light tracking-[0.12em] text-white/30">Le Bordeaux</span>
             <span className="text-[9px] uppercase tracking-[0.3em] text-[#C9A962]/30 mt-0.5">Parisian Heritage · Vietnamese Heart</span>
           </div>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-stone-700">© 2025 Le Bordeaux Bakery · Da Nang · Est. 2014</span>
-          <div className="flex gap-6">
-            {[['Story', 'story'], ['Menu', 'menu'], ['Wholesale', 'wholesale'], ['Find Us', 'visit']].map(([l, id]) => (
-              <button key={id} onClick={() => scrollTo(id)} className="text-[10px] uppercase tracking-[0.2em] text-stone-700 hover:text-[#C9A962] transition-colors">{l}</button>
-            ))}
+          <span className="text-[10px] uppercase tracking-[0.2em] text-stone-700">{t.footer.copy}</span>
+          <div className="flex flex-col items-end gap-3">
+            <div className="flex gap-6">
+              {t.footer.nav.map(([l, id]) => (
+                <button key={id} onClick={() => scrollTo(id)} className="text-[10px] uppercase tracking-[0.2em] text-stone-700 hover:text-[#C9A962] transition-colors">{l}</button>
+              ))}
+            </div>
+            {/* Temporary business case link — remove after partner meetings */}
+            <a
+              href="/whychange"
+              className="text-[9px] uppercase tracking-[0.2em] text-[#C9A962]/40 hover:text-[#C9A962]/80 transition-colors border border-[#C9A962]/15 hover:border-[#C9A962]/40 px-3 py-1.5"
+            >
+              {t.footer.businessCase}
+            </a>
           </div>
         </div>
       </footer>

@@ -1,4 +1,5 @@
 import './globals.css'
+import Providers from './providers'
 
 export const metadata = {
   // ── Core ──
@@ -276,7 +277,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="bg-[#030303] text-[#F5F5F3] overflow-x-hidden">
-        {children}
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   )
